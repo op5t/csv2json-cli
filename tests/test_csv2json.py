@@ -35,6 +35,11 @@ class CsvToJsonTest(unittest.TestCase):
         with self.assertRaisesRegex(ConversionError, 'duplicate header'):
             read_rows(path)
 
+    def test_duplicate_header_error_names_column(self):
+        path = self.write_csv('id,id\n1,2\n')
+        with self.assertRaisesRegex(ConversionError, 'id'):
+            read_rows(path)
+
     def test_rejects_empty_header(self):
         path = self.write_csv('id,\n1,2\n')
         with self.assertRaisesRegex(ConversionError, 'empty column'):
